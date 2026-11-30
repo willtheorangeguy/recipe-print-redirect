@@ -4,10 +4,10 @@
 Automatically opens the publisher’s print view when you visit a supported recipe.
 
 ## Listing description
-Follow a recipe link and go straight to the publisher’s printable ingredients and instructions. Works with compatible WP Recipe Maker and Tasty Recipes pages. Enable it for a site or across the web and pause it on individual sites. Detection runs locally.
+Follow a recipe link and go straight to the publisher’s printable ingredients and instructions. Works with compatible WP Recipe Maker and Tasty Recipes pages. Detection starts automatically, and you can pause it on a site or everywhere. Detection runs locally.
 
 ## Reviewer notes
-Load the extension, open its popup, and choose Enable on all websites or grant access on Nora Cooks. Follow the pancake link in the README and confirm it resolves to the publisher’s print view. Website access permits local detection. Active-tab access identifies the site when the popup is opened. Scripting installs the detector for granted sites, and local storage records pauses.
+Load the extension, grant browser-required website access, and leave detection on. Follow the pancake link in the README and confirm it resolves to the publisher’s print view. Website access permits local detection. Active-tab access identifies the site when the popup is opened. The detector runs as a content script, and local storage records pauses.
 
 ## Submission
 

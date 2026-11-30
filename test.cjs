@@ -42,3 +42,30 @@ test("skips print pages and returns from a publisher print page", () => {
   assert.equal(findPrintUrl(doc, new URL("/wprm_print/b", page)), null);
   assert.equal(findPrintUrl({ ...doc, referrer: "https://example.com/wprm_print/b" }, page), null);
 });
+
+test("redirects by default and honors both pause settings", async () => {
+  const { readFileSync } = require("node:fs");
+  const { runInNewContext } = require("node:vm");
+  const path = require("node:path");
+  const script = readFileSync(path.join(__dirname, "src/content.js"), "utf8");
+  const manifest = require("./src/manifest.json");
+  assert.ok(manifest.content_scripts.some(entry =>
+    entry.matches.includes("https://*/*") && entry.js.includes("content.js")
+  ));
+  for (const [settings, expected] of [
+    [{}, "https://example.com/wprm_print/a"],
+    [{ disabled: true }, undefined],
+    [{ paused: { "example.com": true } }, undefined],
+    [{ paused: { "other.com": true } }, "https://example.com/wprm_print/a"]
+  ]) {
+    let redirected;
+    await runInNewContext(script, {
+      URL,
+      location: { href: page.href, replace: url => { redirected = url; } },
+      document: documentFor([["/wprm_print/a"]]),
+      browser: { storage: { local: { get: async () => settings } } },
+      recipePrintRedirect: { findPrintUrl }
+    });
+    assert.equal(redirected, expected);
+  }
+});

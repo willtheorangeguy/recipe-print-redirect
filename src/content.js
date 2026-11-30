@@ -4,8 +4,8 @@
   const api = globalThis.browser ?? globalThis.chrome;
   const page = new URL(location.href);
   try {
-    const { paused = {} } = await api.storage.local.get("paused");
-    if (paused[page.hostname] === true) return;
+    const { disabled, paused = {} } = await api.storage.local.get(["disabled", "paused"]);
+    if (disabled === true || paused[page.hostname] === true) return;
     const target = globalThis.recipePrintRedirect.findPrintUrl(document, page);
     if (target && location.href === page.href) location.replace(target);
   } catch {

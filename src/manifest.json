@@ -5,11 +5,20 @@
   "description": "Automatically opens the publisher’s print page for compatible recipes.",
   "permissions": [
     "activeTab",
-    "scripting",
     "storage"
   ],
-  "optional_host_permissions": [
-    "*://*/*"
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "detect.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
   ],
   "action": {
     "default_popup": "popup.html",

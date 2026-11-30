@@ -1,6 +1,6 @@
 # Recipe Print Redirect
 
-Open a recipe publisher’s own print view automatically when you follow a recipe link. Enable the extension for individual sites or all websites using its toolbar button. Pause it on a site whenever you want to read the full article.
+Open a recipe publisher’s own print view automatically when you follow a recipe link. Automatic detection starts on all websites the browser allows. Use the toolbar button to pause on the current site or everywhere. Safari may prompt for website access.
 
 The extension checks the page after its HTML loads, so the original article may appear briefly. It supports Recipe JSON-LD paired with a published WP Recipe Maker or Tasty Recipes print link. Browse and print settings remain under the browser’s and publisher’s control.
 
@@ -24,7 +24,7 @@ Run `python build.py` to create unpacked directories and ZIPs in `dist/`. Run `n
 | Detoxinista | [Bean dip](https://detoxinista.com/bean-dip/) |
 | Sally’s Baking Addiction | [Banana bread](https://sallysbakingaddiction.com/best-banana-bread-recipe/) |
 
-On each browser, open the article from a link after enabling the extension. Check that it opens the publisher’s print URL in the same tab, that the print dialog stays closed, and that browser Back returns to the previous page. Test the publisher’s return link where available, and use Pause on this site to reopen an article if the site suppresses referrers. Also test the site-specific and all-websites controls, denial and revocation of access, and opening a recipe in a new tab.
+On each browser, open the article from a link after installing the extension and granting any browser-required website access. Check that it opens the publisher’s print URL in the same tab, that the print dialog stays closed, and that browser Back returns to the previous page. Test the publisher’s return link where available, and use Pause on this site to reopen an article if the site suppresses referrers. Also test the site-specific and global pause controls, denial and revocation of access, and opening a recipe in a new tab.
 
 [Privacy policy](PRIVACY.md)
 
