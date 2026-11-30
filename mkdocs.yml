@@ -24,6 +24,7 @@ nav:
       - CI and releases: ci-cd.md
       - Roadmap: roadmap.md
   - About:
+      - MIT License: license.md
       - Privacy policy: https://github.com/willtheorangeguy/recipe-print-redirect/blob/HEAD/PRIVACY.md
       - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
       - Code of conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md

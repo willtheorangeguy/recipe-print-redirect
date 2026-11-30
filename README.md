@@ -9,6 +9,7 @@
   <img alt="docs-lint" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/docs-lint.yml/badge.svg">
   <img alt="GitHub issues" src="https://img.shields.io/github/issues/willtheorangeguy/recipe-print-redirect">
   <img alt="GitHub pull requests" src="https://img.shields.io/github/issues-pr/willtheorangeguy/recipe-print-redirect">
+  <img alt="MIT License" src="https://img.shields.io/github/license/willtheorangeguy/recipe-print-redirect">
 </div>
 
 <p align="center">
@@ -16,7 +17,7 @@
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#documentation">Documentation</a> ·
-  <a href="#support">Support</a>
+  <a href="#support">Support</a> · <a href="#license">License</a>
 </p>
 
 Recipe Print Redirect opens the publisher’s print view for compatible WP Recipe Maker and Tasty Recipes pages. It detects recipes on websites the browser allows it to access.
@@ -43,3 +44,7 @@ Open [Nora Cooks’ vegan pancakes recipe](https://www.noracooks.com/vegan-panca
 ## Support
 
 Report a problem in the [issue tracker](https://github.com/willtheorangeguy/recipe-print-redirect/issues). See the [contributing guide](https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md) for contribution instructions.
+
+## License
+
+[MIT](LICENSE.md)
