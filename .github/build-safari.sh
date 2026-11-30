@@ -41,16 +41,4 @@ test -n "$extension"
 manifest="$(find "$extension" -name manifest.json -print -quit)"
 cmp dist/safari/manifest.json "$manifest"
 
-if [[ "$PLATFORM" == ios ]]; then
-  device="$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
-devices = json.load(sys.stdin)["devices"]
-print(next(d["udid"] for runtime in reversed(devices)
-           if ".iOS-" in runtime for d in devices[runtime] if d["name"].startswith("iPhone")))
-')"
-  xcrun simctl bootstatus "$device" -b
-  xcrun simctl install "$device" "$app"
-  xcrun simctl launch "$device" "$bundle_id"
-fi
-
 ditto -c -k --keepParent "$app" "dist/safari-$PLATFORM-app.zip"

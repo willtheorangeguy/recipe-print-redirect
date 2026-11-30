@@ -48,3 +48,8 @@ jobs:
           name: safari-${{ matrix.platform }}-app
           path: dist/safari-${{ matrix.platform }}-app.zip
           if-no-files-found: error
+
+      - name: Smoke test the iOS containing app
+        if: matrix.platform == 'ios'
+        timeout-minutes: 8
+        run: bash .github/smoke-ios.sh
