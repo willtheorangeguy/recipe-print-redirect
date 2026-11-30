@@ -1,5 +1,7 @@
 # Development
 
+<!-- markdownlint-disable MD046 -->
+
 Build from the repository root with Python 3.12 and run tests with Node.js 22, matching the versions used in GitHub Actions.
 
 ```bash

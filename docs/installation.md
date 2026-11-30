@@ -1,5 +1,7 @@
 # Installation
 
+<!-- markdownlint-disable MD046 -->
+
 Build unpacked directories and upload ZIPs from the repository root. Use Python 3, with Python 3.12 matching GitHub Actions.
 
 ```bash
