@@ -1,0 +1,34 @@
+INHERIT: .mkdocs-shared/shared/mkdocs.base.yml
+
+site_name: Recipe Print Redirect
+site_description: Open the publisher’s print view automatically when you follow a recipe link.
+site_author: willtheorangeguy
+site_url: https://williamvdg.me/recipe-print-redirect/
+repo_url: https://github.com/willtheorangeguy/recipe-print-redirect
+repo_name: willtheorangeguy/recipe-print-redirect
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; willtheorangeguy
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - FAQ: faq.md
+  - Troubleshooting: troubleshooting.md
+  - Publishing: publishing.md
+  - Development:
+      - Development: development.md
+      - Architecture: architecture.md
+      - Testing: testing.md
+      - CI and releases: ci-cd.md
+      - Roadmap: roadmap.md
+  - About:
+      - Privacy policy: https://github.com/willtheorangeguy/recipe-print-redirect/blob/HEAD/PRIVACY.md
+      - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
+      - Code of conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
+      - Security: https://github.com/willtheorangeguy/.github/blob/main/SECURITY.md
+
+exclude_docs: |
+  docs.instructions.md
+  internal/

@@ -1,35 +1,45 @@
-# Recipe Print Redirect
+<h1 align="center">Recipe Print Redirect</h1>
+<h4 align="center">A browser extension that opens the publisher’s print view when you follow a recipe link.</h4>
 
-Open a recipe publisher’s own print view automatically when you follow a recipe link. Automatic detection starts on all websites the browser allows. Use the toolbar button to pause on the current site or everywhere. Safari may prompt for website access.
+<div align="center">
+  <img alt="ci" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/ci.yml/badge.svg">
+  <img alt="build" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/build.yml/badge.svg">
+  <img alt="release" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/release.yml/badge.svg">
+  <img alt="docs" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/docs.yml/badge.svg">
+  <img alt="docs-lint" src="https://github.com/willtheorangeguy/recipe-print-redirect/actions/workflows/docs-lint.yml/badge.svg">
+  <img alt="GitHub issues" src="https://img.shields.io/github/issues/willtheorangeguy/recipe-print-redirect">
+  <img alt="GitHub pull requests" src="https://img.shields.io/github/issues-pr/willtheorangeguy/recipe-print-redirect">
+</div>
 
-The extension checks the page after its HTML loads, so the original article may appear briefly. It supports Recipe JSON-LD paired with a published WP Recipe Maker or Tasty Recipes print link. Browse and print settings remain under the browser’s and publisher’s control.
+<p align="center">
+  <a href="#key-features">Key features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#support">Support</a>
+</p>
 
-## Build and install
+Recipe Print Redirect opens the publisher’s print view for compatible WP Recipe Maker and Tasty Recipes pages. It detects recipes on websites the browser allows it to access.
 
-Run `python build.py` to create unpacked directories and ZIPs in `dist/`. Run `node --test test.cjs` for detection tests.
+## Key features
 
-- Chrome desktop. In `chrome://extensions`, enable Developer mode and load `dist/chrome` using Load unpacked.
-- Firefox desktop. In `about:debugging#/runtime/this-firefox`, load `dist/firefox/manifest.json` as a temporary add-on. A permanent retail Firefox install requires Mozilla signing.
-- Safari on macOS. In Safari Settings → Developer, use Add Temporary Extension and select `dist/safari.zip`. Enable developer features first if needed.
-- Safari on iOS. Use the signed containing app through TestFlight or the App Store. See [release instructions](RELEASE.md).
+- Opens the publisher’s print page in the same tab.
+- Detects supported print links across websites.
+- Pauses on the current site or everywhere from the toolbar.
+- Processes recipe metadata locally.
 
-## Live recipe examples
+## Installation
 
-| Site | Test article |
-| --- | --- |
-| Nora Cooks | [Vegan pancakes](https://www.noracooks.com/vegan-pancakes/) |
-| Budget Bytes | [Falafel salad](https://www.budgetbytes.com/falafel-salad/) |
-| RecipeTin Eats | [Pancakes](https://www.recipetineats.com/pancake-recipe/) |
-| Love & Lemons | [Carrot ginger soup](https://www.loveandlemons.com/carrot-ginger-soup/) |
-| Detoxinista | [Bean dip](https://detoxinista.com/bean-dip/) |
-| Sally’s Baking Addiction | [Banana bread](https://sallysbakingaddiction.com/best-banana-bread-recipe/) |
+Run `python build.py` from the repository root. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, and choose `dist/chrome`. See [installation](docs/installation.md) for Firefox and Safari.
 
-On each browser, open the article from a link after installing the extension and granting any browser-required website access. Check that it opens the publisher’s print URL in the same tab, that the print dialog stays closed, and that browser Back returns to the previous page. Test the publisher’s return link where available, and use Pause on this site to reopen an article if the site suppresses referrers. Also test the site-specific and global pause controls, denial and revocation of access, and opening a recipe in a new tab.
+## Usage
 
-[Privacy policy](PRIVACY.md)
+Open [Nora Cooks’ vegan pancakes recipe](https://www.noracooks.com/vegan-pancakes/). Chrome should open the print view automatically. Use the extension’s toolbar popup to pause redirects.
 
-## GitHub Actions
+## Documentation
 
-CI runs the detector tests and JavaScript syntax checks. The Build workflow uploads Chrome, Firefox, and Safari store-upload ZIPs plus separate macOS and iOS Simulator Safari app ZIPs. The Apple jobs compile the containing app and verify its bundled extension. The iOS job also installs the containing app in an iPhone simulator and verifies that it is registered. Safari redirect and permission checks still require an enabled extension in Safari.
+[Documentation site](https://williamvdg.me/recipe-print-redirect/) · [Markdown docs](docs/index.md) · [Privacy policy](PRIVACY.md)
 
-The Release workflow runs for version tags such as `v0.1.0`. To publish or refresh an existing tag, run the workflow manually and enter the tag. It verifies the manifest version and tagged package inputs, runs the tests and builds, then publishes the five ZIPs to GitHub Releases.
+## Support
+
+Report a problem in the [issue tracker](https://github.com/willtheorangeguy/recipe-print-redirect/issues). See the [contributing guide](https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md) for contribution instructions.
