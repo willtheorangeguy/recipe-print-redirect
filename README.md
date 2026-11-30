@@ -27,3 +27,7 @@ Run `python build.py` to create unpacked directories and ZIPs in `dist/`. Run `n
 On each browser, open the article from a link after enabling the extension. Check that it opens the publisher’s print URL in the same tab, that the print dialog stays closed, and that browser Back returns to the previous page. Test the publisher’s return link where available, and use Pause on this site to reopen an article if the site suppresses referrers. Also test the site-specific and all-websites controls, denial and revocation of access, and opening a recipe in a new tab.
 
 [Privacy policy](PRIVACY.md)
+
+## GitHub Actions
+
+CI runs the detector tests and JavaScript syntax checks. The Build workflow uploads Chrome, Firefox, and Safari store-upload ZIPs plus separate macOS and iOS Simulator Safari app ZIPs. The Apple jobs compile the containing app and verify its bundled extension. The iOS job also installs and launches the containing app in an iPhone simulator. Safari redirect and permission checks still require an enabled extension in Safari.

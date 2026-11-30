@@ -1,0 +1,50 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python build.py
+      - name: Verify ZIPs
+        run: |
+          for package in dist/*.zip; do
+            python -m zipfile --test "$package"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-upload-packages
+          path: dist/*.zip
+          if-no-files-found: error
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos, ios]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python build.py
+      - name: Build Apple app and verify bundled extension
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: bash .github/build-safari.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safari-${{ matrix.platform }}-app
+          path: dist/safari-${{ matrix.platform }}-app.zip
+          if-no-files-found: error
