@@ -13,4 +13,4 @@ print(next(d["udid"] for runtime in reversed(devices)
 ')"
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"
-xcrun simctl launch "$device" "$bundle_id"
+xcrun simctl get_app_container "$device" "$bundle_id" app

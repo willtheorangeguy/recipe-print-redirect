@@ -30,4 +30,4 @@ On each browser, open the article from a link after enabling the extension. Chec
 
 ## GitHub Actions
 
-CI runs the detector tests and JavaScript syntax checks. The Build workflow uploads Chrome, Firefox, and Safari store-upload ZIPs plus separate macOS and iOS Simulator Safari app ZIPs. The Apple jobs compile the containing app and verify its bundled extension. The iOS job also installs and launches the containing app in an iPhone simulator. Safari redirect and permission checks still require an enabled extension in Safari.
+CI runs the detector tests and JavaScript syntax checks. The Build workflow uploads Chrome, Firefox, and Safari store-upload ZIPs plus separate macOS and iOS Simulator Safari app ZIPs. The Apple jobs compile the containing app and verify its bundled extension. The iOS job also installs the containing app in an iPhone simulator and verifies that it is registered. Safari redirect and permission checks still require an enabled extension in Safari.
