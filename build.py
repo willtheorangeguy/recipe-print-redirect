@@ -26,7 +26,8 @@ def icon(size):
     header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
-for browser in ("chrome", "firefox", "safari"):
+# Chrome and Edge use the same Chromium manifest and extension APIs.
+for browser in ("chrome", "edge", "firefox", "safari"):
     output = ROOT / "dist" / browser
     output.mkdir(parents=True, exist_ok=True)
     for path in (ROOT / "src").iterdir():

@@ -1,6 +1,6 @@
 # Recipe Print Redirect
 
-Recipe Print Redirect opens a publisher’s print view automatically when you follow a supported recipe link in Chrome, Firefox, or Safari.
+Recipe Print Redirect opens a publisher’s print view automatically when you follow a supported recipe link in Chrome, Microsoft Edge, Firefox, or Safari.
 
 ## Key features
 
@@ -11,13 +11,13 @@ Recipe Print Redirect opens a publisher’s print view automatically when you fo
 
 ## Quick start
 
-Run `python build.py` and load `dist/chrome` as an unpacked extension. Open the Nora Cooks example in [Getting started](./getting-started.md) to verify the redirect.
+Run `python build.py` and load `dist/chrome` in Chrome or `dist/edge` in Microsoft Edge as an unpacked extension. Open the Nora Cooks example in [Getting started](./getting-started.md) to verify the redirect.
 
 ## Where to next
 
 <div class="grid cards" markdown>
 
-- [Installation](./installation.md) for Chrome, Firefox, and Safari
+- [Installation](./installation.md) for Chrome, Microsoft Edge, Firefox, and Safari
 - [Configuration](./configuration.md) for permissions and pause settings
 - [Architecture](./architecture.md) for the detection rules
 - [Publishing](./publishing.md) for browser-store submissions

@@ -1,10 +1,10 @@
 # Getting started
 
-Build the extension and verify one redirect in desktop Chrome.
+Build the extension and verify one redirect in desktop Chrome or Microsoft Edge.
 
 ## Prerequisites
 
-Use desktop Chrome and Python 3. The build runs with Python 3.12 in GitHub Actions.
+Use desktop Chrome or Microsoft Edge and Python 3. The build runs with Python 3.12 in GitHub Actions.
 
 ```bash
 python --version
@@ -18,7 +18,7 @@ From a checkout of Recipe Print Redirect, run the packager.
 python build.py
 ```
 
-In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `dist/chrome`.
+Open `chrome://extensions` in Chrome or `edge://extensions` in Microsoft Edge. Enable **Developer mode**, choose **Load unpacked**, and select `dist/chrome` for Chrome or `dist/edge` for Microsoft Edge.
 
 ## First run
 

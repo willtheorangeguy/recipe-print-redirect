@@ -43,7 +43,7 @@ test("skips print pages and returns from a publisher print page", () => {
   assert.equal(findPrintUrl({ ...doc, referrer: "https://example.com/wprm_print/b" }, page), null);
 });
 
-test("redirects by default and honors both pause settings", async () => {
+test("redirects by default and honors both pause settings with either extension API namespace", async t => {
   const { readFileSync } = require("node:fs");
   const { runInNewContext } = require("node:vm");
   const path = require("node:path");
@@ -52,20 +52,24 @@ test("redirects by default and honors both pause settings", async () => {
   assert.ok(manifest.content_scripts.some(entry =>
     entry.matches.includes("https://*/*") && entry.js.includes("content.js")
   ));
-  for (const [settings, expected] of [
-    [{}, "https://example.com/wprm_print/a"],
-    [{ disabled: true }, undefined],
-    [{ paused: { "example.com": true } }, undefined],
-    [{ paused: { "other.com": true } }, "https://example.com/wprm_print/a"]
-  ]) {
-    let redirected;
-    await runInNewContext(script, {
-      URL,
-      location: { href: page.href, replace: url => { redirected = url; } },
-      document: documentFor([["/wprm_print/a"]]),
-      browser: { storage: { local: { get: async () => settings } } },
-      recipePrintRedirect: { findPrintUrl }
+  for (const namespace of ["browser", "chrome"]) {
+    await t.test(namespace, async () => {
+      for (const [settings, expected] of [
+        [{}, "https://example.com/wprm_print/a"],
+        [{ disabled: true }, undefined],
+        [{ paused: { "example.com": true } }, undefined],
+        [{ paused: { "other.com": true } }, "https://example.com/wprm_print/a"]
+      ]) {
+        let redirected;
+        await runInNewContext(script, {
+          URL,
+          location: { href: page.href, replace: url => { redirected = url; } },
+          document: documentFor([["/wprm_print/a"]]),
+          [namespace]: { storage: { local: { get: async () => settings } } },
+          recipePrintRedirect: { findPrintUrl }
+        });
+        assert.equal(redirected, expected);
+      }
     });
-    assert.equal(redirected, expected);
   }
 });

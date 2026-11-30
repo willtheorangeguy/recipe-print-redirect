@@ -16,3 +16,10 @@ jobs:
             node --check "$script"
           done
       - run: node --test test.cjs
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify Microsoft Edge package matches Chrome
+        run: |
+          python build.py
+          cmp dist/chrome.zip dist/edge.zip

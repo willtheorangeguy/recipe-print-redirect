@@ -10,7 +10,7 @@ node --test test.cjs
 python build.py
 ```
 
-The build writes browser directories and ZIPs under `dist/`. Reload the extension in your test profile after rebuilding. See [Testing](./testing.md) for the manual browser checks.
+The build writes unpacked directories and ZIPs for Chrome, Microsoft Edge, Firefox, and Safari under `dist/`. Chrome and Microsoft Edge share the same manifest and runtime code. Use `dist/edge` to load the extension in Microsoft Edge and `dist/edge.zip` to submit it. Reload the extension in your test profile after rebuilding. See [Testing](./testing.md) for the manual browser checks.
 
 ## Preview the documentation
 

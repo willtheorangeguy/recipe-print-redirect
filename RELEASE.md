@@ -11,8 +11,8 @@ Load the extension, grant browser-required website access, and leave detection o
 
 ## Submission
 
-1. Run the checks in [Testing](docs/testing.md) on Chrome, Firefox, macOS Safari, and an iPhone. Capture the permission popup and a successful redirect for store screenshots. Use the generated icons in the packages.
-2. Use the public raw-file or rendered URL for PRIVACY.md in the store forms. Upload `dist/chrome.zip` to the Chrome Web Store and `dist/firefox.zip` to Firefox Add-ons. Submit the source and Python build command if the reviewer requests them.
+1. Run the checks in [Testing](docs/testing.md) on Chrome, Microsoft Edge, Firefox, macOS Safari, and an iPhone. Capture the permission popup and a successful redirect for store screenshots. Use the generated icons in the packages.
+2. Use the public raw-file or rendered URL for `PRIVACY.md` in the store forms. Upload `dist/chrome.zip` to the Chrome Web Store, `dist/edge.zip` to Microsoft Partner Center for Microsoft Edge Add-ons, and `dist/firefox.zip` to Firefox Add-ons. Submit the source and Python build command if the reviewer requests them.
 3. Create an App Store Connect record for macOS and iOS. Upload `dist/safari.zip` using Safari Web Extension Packager, test through TestFlight, and submit the tested build for review.
 
-[Chrome publishing](https://developer.chrome.com/docs/webstore/publish) · [Firefox submission](https://www.extensionworkshop.com/documentation/publish/submitting-an-add-on/) · [Safari packaging](https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect)
+[Chrome publishing](https://developer.chrome.com/docs/webstore/publish) · [Microsoft Edge submission](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension) · [Firefox submission](https://www.extensionworkshop.com/documentation/publish/submitting-an-add-on/) · [Safari packaging](https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect)

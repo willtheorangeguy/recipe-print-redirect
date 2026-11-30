@@ -16,9 +16,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python build.py
-      - name: Verify ZIPs
+      - name: Verify browser upload ZIPs
         run: |
-          for package in dist/*.zip; do
+          for package in dist/{chrome,edge,firefox,safari}.zip; do
             python -m zipfile --test "$package"
           done
       - uses: actions/upload-artifact@v7.0.2

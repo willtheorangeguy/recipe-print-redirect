@@ -31,11 +31,11 @@ Recipe Print Redirect opens the publisher’s print view for compatible WP Recip
 
 ## Installation
 
-Run `python build.py` from the repository root. In Chrome, open `chrome://extensions`, turn on **Developer mode**, select **Load unpacked**, and choose `dist/chrome`. See [installation](docs/installation.md) for Firefox and Safari.
+Run `python build.py` from the repository root. In Chrome, open `chrome://extensions` and use `dist/chrome`. In Microsoft Edge, open `edge://extensions` and use `dist/edge`. On either page, turn on **Developer mode** and select **Load unpacked** to choose the folder. See the [installation guide](docs/installation.md) for release ZIPs, Firefox, and Safari.
 
 ## Usage
 
-Open [Nora Cooks’ vegan pancakes recipe](https://www.noracooks.com/vegan-pancakes/). Chrome should open the print view automatically. Use the extension’s toolbar popup to pause redirects.
+Open [Nora Cooks’ vegan pancakes recipe](https://www.noracooks.com/vegan-pancakes/). The print view opens automatically. Use the extension’s toolbar popup to pause redirects.
 
 ## Documentation
 

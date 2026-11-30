@@ -64,13 +64,13 @@ jobs:
           TAG: ${{ needs.validate.outputs.tag }}
         run: |
           set -euo pipefail
-          assets=(release/{chrome,firefox,safari,safari-macos-app,safari-ios-app}.zip)
+          assets=(release/{chrome,edge,firefox,safari,safari-macos-app,safari-ios-app}.zip)
           for asset in "${assets[@]}"; do
             test -s "$asset"
           done
 
           notes="$(cat <<'EOF'
-          Chrome and Firefox ZIPs are extension packages. Follow the repository README to install them for testing.
+          Chrome, Microsoft Edge, and Firefox ZIPs are extension packages. Extract edge.zip and load its folder as an unpacked extension in edge://extensions. See the repository installation guide for browser-specific steps.
           The Safari ZIP is for App Store Connect. The macOS and iOS Simulator ZIPs contain Xcode-built test apps.
           Installing on a physical iPhone requires a signed Apple build.
           EOF

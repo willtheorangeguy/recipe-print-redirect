@@ -14,6 +14,12 @@ python build.py
 
     In `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose `dist/chrome`.
 
+=== "Microsoft Edge"
+
+    In `edge://extensions`, enable **Developer mode**, select **Load unpacked**, and choose `dist/edge`.
+
+    If your [GitHub release](https://github.com/willtheorangeguy/recipe-print-redirect/releases) includes `edge.zip`, extract it and choose the folder containing `manifest.json`. [Microsoft Edge sideloading guide](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
+
 === "Firefox"
 
     In `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and open `dist/firefox/manifest.json`. Firefox releases require version 140 or later. A permanent installation in retail Firefox requires Mozilla signing.
